@@ -14,6 +14,7 @@ import fr.univartois.butinfo.sae.cabinet.service.GestionRendezVous;
 import fr.univartois.butinfo.sae.cabinet.utils.Recherche;
 import fr.univartois.butinfo.sae.cabinet.utils.Statistiques;
 
+import java.io.IOException;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.List;
@@ -30,7 +31,7 @@ public class Main {
     private static final Logger LOGGER = LoggerFactory.getLogger(Main.class.getPackageName());
 
 
-    public static void main(String[] args) {
+    public static void main(String[] args) throws IOException, ClassNotFoundException {
 
         LOGGER.info("╔═══════════════════════════════════════════╗");
         LOGGER.info("║   SYSTÈME DE GESTION DE CABINET MÉDICAL   ║");

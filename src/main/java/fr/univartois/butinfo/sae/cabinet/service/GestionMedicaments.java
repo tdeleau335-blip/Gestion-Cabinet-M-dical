@@ -3,7 +3,9 @@ package fr.univartois.butinfo.sae.cabinet.service;
 import fr.univartois.butinfo.sae.cabinet.modele.Medicament;
 import java.util.ArrayList;
 import java.util.List;
-import org.apache.logging.log4j.LogManager;
+import java.io.*;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -19,6 +21,8 @@ public class GestionMedicaments {
      */
     public GestionMedicaments() {
         this.medicaments = new ArrayList<>();
+        // Charger les médicaments depuis le stockage persistant si présent
+        loadFromFile();
     }
 
     // -------------------------
@@ -35,6 +39,7 @@ public class GestionMedicaments {
         }
         medicaments.add(medicament);
         LOGGER.info("Médicament ajouté : {} ",medicament.getNom());
+        saveToFile();
     }
 
     /**
@@ -68,11 +73,12 @@ public class GestionMedicaments {
     public boolean supprimerMedicament(int id) {
         Medicament m = rechercherParId(id);
         if (m == null) {
-            LOGGER.error("ERREUR : Médicament ID={}", id , " introuvable.");
+            LOGGER.error("ERREUR : Médicament ID={} introuvable.", id);
             return false;
         }
         medicaments.remove(m);
         LOGGER.info("Médicament supprimé : {} ", m.getNom());
+        saveToFile();
         return true;
     }
 
@@ -90,5 +96,27 @@ public class GestionMedicaments {
         return medicaments.size();
     }
 
+    // -------------------------
+    // Persistance simple (serialization Java)
+    // -------------------------
+    private final Path storage = Path.of("data", "medicaments.dat");
+
+    private void saveToFile() {
+        try {
+            if (!Files.exists(storage.getParent())) {
+                Files.createDirectories(storage.getParent());
+            }
+            try (ObjectOutputStream oos = new ObjectOutputStream(new BufferedOutputStream(Files.newOutputStream(storage)))) {
+                oos.writeObject(medicaments);
+            }
+        } catch (IOException e) {
+            LOGGER.error("Erreur sauvegarde médicaments : {}", e.getMessage());
+        }
+    }
+
+
+    private void loadFromFile() {
+
+    }
 
 }

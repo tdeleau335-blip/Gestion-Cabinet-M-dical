@@ -5,6 +5,7 @@ import fr.univartois.butinfo.sae.cabinet.modele.Medecin;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.stage.Window;
+import javafx.util.StringConverter;
 
 public class MedecinFormController {
     @FXML
@@ -32,6 +33,19 @@ public class MedecinFormController {
     public void initialize() {
         specialiteChoice.getItems().addAll(Specialite.values());
         specialiteChoice.getSelectionModel().selectFirst();
+        
+        // Utiliser un StringConverter pour afficher les spécialités correctement
+        specialiteChoice.setConverter(new StringConverter<>() {
+            @Override
+            public String toString(Specialite specialite) {
+                return specialite != null ? specialite.getLibelle() : "";
+            }
+
+            @Override
+            public Specialite fromString(String string) {
+                return Specialite.valueOf(string);
+            }
+        });
     }
 
     @FXML

@@ -258,6 +258,7 @@
     -fx-border-radius: 6;
     -fx-background-radius: 6;
     -fx-padding: 8;
+    -fx-font-size: 13px;
 }
 
 .choice-box .label {
@@ -265,7 +266,28 @@
     -fx-font-size: 13px;
 }
 
+.choice-box:hover {
+    -fx-background-color: #1f2937;
+}
+
 .choice-box:focused {
     -fx-border-color: -app-accent;
     -fx-border-width: 2;
 }
+
+/* Style du popup de la ChoiceBox */
+.choice-box .context-menu {
+    -fx-background-color: -app-surface;
+    -fx-border-color: -app-border;
+}
+
+.choice-box .menu-item {
+    -fx-text-fill: -app-text;
+    -fx-padding: 8;
+}
+
+.choice-box .menu-item:hover {
+    -fx-background-color: -app-accent;
+    -fx-text-fill: #ffffff;
+}
+
