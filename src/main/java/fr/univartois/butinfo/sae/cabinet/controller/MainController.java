@@ -2,7 +2,9 @@ package fr.univartois.butinfo.sae.cabinet.controller;
 
 import fr.univartois.butinfo.sae.cabinet.enumeration.Specialite;
 import fr.univartois.butinfo.sae.cabinet.modele.Medecin;
+import fr.univartois.butinfo.sae.cabinet.modele.Patient;
 import fr.univartois.butinfo.sae.cabinet.service.GestionMedecins;
+import fr.univartois.butinfo.sae.cabinet.service.GestionPatients;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
@@ -85,10 +87,13 @@ public class MainController {
     private GestionMedecins gestionMedecins = new GestionMedecins();
     private ObservableList<Medecin> medecinsObservable = FXCollections.observableArrayList();
 
+    
+    private GestionPatients gestionPatients = new GestionPatients();
+    private ObservableList<Patient> patientObservable = FXCollections.observableArrayList();
+    
     @FXML
     public void initialize() {
         // Associer la liste observable au ListView et afficher le nom complet
-        @SuppressWarnings("unchecked")
         ListView<Medecin> lv = (ListView<Medecin>) listeMedecins;
         lv.setItems(medecinsObservable);
         lv.setCellFactory(list -> new ListCell<>() {
@@ -108,6 +113,28 @@ public class MainController {
                 detailMedecin.clear();
             } else {
                 detailMedecin.setText(newV.toString());
+            }
+        });
+        
+        ListView<Patient> lvPatient = (ListView<Patient>) listePatients;
+        lvPatient.setItems(patientObservable);
+        lvPatient.setCellFactory(list -> new ListCell<>() {
+            @Override
+            protected void updateItem(Patient item, boolean empty) {
+                super.updateItem(item, empty);
+                setText(empty || item == null ? null : item.getNomComplet());
+            }
+        });
+
+        
+        patientObservable.addAll(gestionPatients.listerTousLesPatients());
+
+        // Lorsqu'on sélectionne un médecin, afficher ses détails
+        lvPatient.getSelectionModel().selectedItemProperty().addListener((obs, oldV, newV) -> {
+            if (newV == null) {
+                detailPatient.clear();
+            } else {
+            	detailPatient.setText(newV.toString());
             }
         });
     }
@@ -152,8 +179,31 @@ public class MainController {
     }
 
     @FXML
-    void ajouterPatient(ActionEvent event) {
+    void ajouterPatient(ActionEvent event) throws IOException {
+    	System.out.println("cc");
+    	FXMLLoader loader = new FXMLLoader(getClass().getResource("/fr.univartois.butinfo.sae.cabinet.view/view-patient-form.fxml"));
 
+        Parent root = loader.load();
+        Stage stage = new Stage();
+        stage.initModality(Modality.APPLICATION_MODAL);
+        stage.setTitle("Ajouter un médecin");
+        Scene scene = new Scene(root);
+        
+
+        var cssResource = getClass().getResource("/fr.univartois.butinfo.sae.cabinet.css/style.css");
+        if (cssResource != null) {
+            scene.getStylesheets().add(cssResource.toExternalForm());
+        }
+        
+        stage.setScene(scene);
+        stage.showAndWait();
+        // Récupérer le résultat depuis le contrôleur
+        fr.univartois.butinfo.sae.cabinet.controller.PatientFormControler ctrl = loader.getController();
+        Patient m = ctrl.getResult();
+        if (m != null) {
+            gestionPatients.ajouterPatient(m);
+            patientObservable.add(m);
+        }
     }
 
     @FXML
@@ -190,7 +240,12 @@ public class MainController {
 
     @FXML
     void supprimerPatient(ActionEvent event) {
-
+    	ListView<Patient> lv = (ListView<Patient>) listePatients;
+        Patient sel = lv.getSelectionModel().getSelectedItem();
+        if (gestionPatients.supprimerPatient(sel.getId())) {
+                patientObservable.remove(sel);
+                detailPatient.clear();
+            }
     }
 
 }

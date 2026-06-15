@@ -1,9 +1,5 @@
 package fr.univartois.butinfo.sae.cabinet.modele;
 
-<<<<<<< HEAD
-import org.junit.jupiter.api.Test;
-
-=======
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -17,7 +13,6 @@ import org.junit.jupiter.api.Test;
 import fr.univartois.butinfo.sae.cabinet.enumeration.Specialite;
 import fr.univartois.butinfo.sae.cabinet.enumeration.StatutRendezVous;
 
->>>>>>> ce84bc8 (Tests unitaires – RendezVous)
 public class RendezVousTest {
 
 	private Patient patient;
@@ -70,60 +65,6 @@ public class RendezVousTest {
 	}
 	
 	@Test
-<<<<<<< HEAD
-	public void annulerTest () {
-		// Arrange
-
-		// Act
-
-		// Assert
-
-		}
-	@Test
-	public void terminerTest () {
-		// Arrange
-
-		// Act
-
-		// Assert
-
-		}
-	@Test
-	public void prixConstultationTest () {
-		// Arrange
-		// Act
-
-		// Assert
-
-		}
-	@Test
-	public void HashCodeTest () {
-		// Arrange
-
-		// Act
-
-		// Assert
-
-		}
-	@Test
-	public void equalsTest () {
-		// Arrange
-
-		// Act
-
-		// Assert
-
-		}
-	@Test
-	public void toStringTest () {
-		// Arrange
-
-		// Act
-
-		// Assert
-
-		}
-=======
 	void confirmer_neChangePasSiNonPlanifie() {
 
 	    RendezVous rdv = new RendezVous(
@@ -450,5 +391,4 @@ public class RendezVousTest {
 	      assertTrue(str.contains("Motif"));
 	  }
 	  
->>>>>>> ce84bc8 (Tests unitaires – RendezVous)
 }
