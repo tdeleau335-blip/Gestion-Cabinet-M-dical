@@ -1,10 +1,8 @@
 package fr.univartois.butinfo.sae.cabinet.service;
-
 import fr.univartois.butinfo.sae.cabinet.enumeration.Specialite;
 import fr.univartois.butinfo.sae.cabinet.modele.Medecin;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.logging.LogManager;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -13,8 +11,7 @@ import org.slf4j.LoggerFactory;
  * Service de gestion des médecins du cabinet.
  */
 public class GestionMedecins {
-	private static final Logger logger =
-	        LoggerFactory.getLogger(GestionMedecins.class);
+    private static final Logger LOGGER = LoggerFactory.getLogger(GestionMedecins.class.getPackageName());
     private final List<Medecin> medecins;
 
     /**
@@ -33,11 +30,11 @@ public class GestionMedecins {
      */
     public void ajouterMedecin(Medecin medecin) {
         if (rechercherParNumeroOrdre(medecin.getNumeroOrdre()) != null) {
-            logger.error("ERREUR : Un médecin avec ce numéro d'ordre existe déjà.");
+            LOGGER.error("ERREUR : Un médecin avec ce numéro d'ordre existe déjà.");
             return;
         }
         medecins.add(medecin);
-        logger.info("Médecin ajouté : Dr " + medecin.getNomComplet());
+        LOGGER.info("Médecin ajouté : Dr {}", medecin.getNomComplet());
     }
 
     /**
@@ -96,7 +93,7 @@ public class GestionMedecins {
                                        Specialite nouvelleSpecialite) {
         Medecin m = rechercherParId(id);
         if (m == null) {
-            System.out.println("ERREUR : Médecin ID=" + id + " introuvable.");
+            LOGGER.error("ERREUR : Médecin ID {} ",id," introuvable.");
             return;
         }
         m.setNom(nouveauNom);
@@ -105,7 +102,7 @@ public class GestionMedecins {
         m.setTelephone(nouveauTel);
         m.setEmail(nouveauEmail);
         m.setSpecialite(nouvelleSpecialite);
-        logger.info("Médecin mis à jour : Dr " + m.getNomComplet());
+        LOGGER.info("Médecin mis à jour : Dr {} ", m.getNomComplet());
     }
 
     /**
@@ -114,11 +111,11 @@ public class GestionMedecins {
     public boolean supprimerMedecin(int id) {
         Medecin m = rechercherParId(id);
         if (m == null) {
-            logger.info("ERREUR : Médecin ID=" + id + " introuvable.");
+            LOGGER.info("ERREUR : Médecin ID= {}",id,"introuvable.");
             return false;
         }
         medecins.remove(m);
-        logger.info("Médecin supprimé : Dr " + m.getNomComplet());
+        LOGGER.info("Médecin supprimé : Dr {}",m.getNomComplet());
         return true;
     }
 

@@ -3,7 +3,7 @@ package fr.univartois.butinfo.sae.cabinet.service;
 import fr.univartois.butinfo.sae.cabinet.modele.Medicament;
 import java.util.ArrayList;
 import java.util.List;
-
+import org.apache.logging.log4j.LogManager;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -11,8 +11,7 @@ import org.slf4j.LoggerFactory;
  * Service de gestion des médicaments disponibles dans le système.
  */
 public class GestionMedicaments {
-	private static final Logger logger =
-	        LoggerFactory.getLogger(GestionMedicaments.class);
+    private static final Logger LOGGER = LoggerFactory.getLogger(GestionMedicaments.class.getPackageName());
     private final List<Medicament> medicaments;
 
     /**
@@ -31,11 +30,11 @@ public class GestionMedicaments {
      */
     public void ajouterMedicament(Medicament medicament) {
         if (medicaments.contains(medicament)) {
-            logger.error("ERREUR : Ce médicament existe déjà.");
+            LOGGER.error("ERREUR : Ce médicament existe déjà.");
             return;
         }
         medicaments.add(medicament);
-        logger.info("Médicament ajouté : " + medicament.getNom());
+        LOGGER.info("Médicament ajouté : {} ",medicament.getNom());
     }
 
     /**
@@ -69,11 +68,11 @@ public class GestionMedicaments {
     public boolean supprimerMedicament(int id) {
         Medicament m = rechercherParId(id);
         if (m == null) {
-            logger.error("ERREUR : Médicament ID=" + id + " introuvable.");
+            LOGGER.error("ERREUR : Médicament ID={}", id , " introuvable.");
             return false;
         }
         medicaments.remove(m);
-        logger.info("Médicament supprimé : " + m.getNom());
+        LOGGER.info("Médicament supprimé : {} ", m.getNom());
         return true;
     }
 

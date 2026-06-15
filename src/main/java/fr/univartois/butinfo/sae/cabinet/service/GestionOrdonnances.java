@@ -11,13 +11,11 @@ import java.util.List;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-
 /**
  * Service de gestion des ordonnances médicales.
  */
 public class GestionOrdonnances {
-	private static final Logger logger =
-	        LoggerFactory.getLogger(GestionOrdonnances.class);
+    private static final Logger LOGGER = LoggerFactory.getLogger(GestionOrdonnances.class.getPackageName());
     private final List<Ordonnance> ordonnances;
 
     /**
@@ -39,8 +37,7 @@ public class GestionOrdonnances {
                                        LocalDate dateValidite, String remarques) {
         Ordonnance ordo = new Ordonnance(medecin, patient, dateValidite, remarques);
         ordonnances.add(ordo);
-        logger.info("Ordonnance créée (ID=" + ordo.getId() + ") pour " +
-                           patient.getNomComplet() + " par Dr " + medecin.getNomComplet());
+        LOGGER.info("Ordonnance créée (ID={}", ordo.getId() , ") pour ", patient.getNomComplet(), " par Dr ",  medecin.getNomComplet());
         return ordo;
     }
 
@@ -51,13 +48,13 @@ public class GestionOrdonnances {
                                         String posologie, int dureeJours, String instructions) {
         Ordonnance ordo = rechercherParId(ordonnanceId);
         if (ordo == null) {
-            logger.error("ERREUR : Ordonnance ID=" + ordonnanceId + " introuvable.");
+            LOGGER.error("ERREUR : Ordonnance ID={}" , ordonnanceId + " introuvable.");
             return;
         }
         LignePrescription ligne = new LignePrescription(medicament, quantite, posologie, dureeJours, instructions);
         ordo.ajouterPrescription(ligne);
-        logger.info("Prescription ajoutée : " + medicament.getNom() +
-                           " → ordonnance ID=" + ordonnanceId);
+        LOGGER.info("Prescription ajoutée : {} " ,medicament.getNom() ,
+                           " → ordonnance ID=" , ordonnanceId);
     }
 
     /**

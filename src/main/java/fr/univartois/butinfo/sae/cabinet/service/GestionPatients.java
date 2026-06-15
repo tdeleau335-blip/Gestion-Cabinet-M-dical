@@ -3,7 +3,6 @@ package fr.univartois.butinfo.sae.cabinet.service;
 import fr.univartois.butinfo.sae.cabinet.modele.Patient;
 import java.util.ArrayList;
 import java.util.List;
-
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -12,8 +11,8 @@ import org.slf4j.LoggerFactory;
  * Fournit les opérations CRUD (Créer, Lire, Mettre à jour, Supprimer).
  */
 public class GestionPatients {
-	private static final Logger logger =
-	        LoggerFactory.getLogger(GestionPatients.class);
+    private static final Logger LOGGER = LoggerFactory.getLogger(GestionPatients.class.getPackageName());
+
     // Liste interne des patients enregistrés
     private final List<Patient> patients;
 
@@ -33,11 +32,11 @@ public class GestionPatients {
      */
     public void ajouterPatient(Patient patient) {
         if (rechercherParNumeroSecu(patient.getNumeroSecu()) != null) {
-            logger.error("ERREUR : Un patient avec ce numéro de sécu existe déjà.");
+            LOGGER.error("ERREUR : Un patient avec ce numéro de sécu existe déjà.");
             return;
         }
         patients.add(patient);
-        logger.info("Patient ajouté : " + patient.getNomComplet());
+        LOGGER.info("Patient ajouté : {}" , patient.getNomComplet());
     }
 
     /**
@@ -83,7 +82,7 @@ public class GestionPatients {
                                        String nouvelleAdresse, double nouveauTauxRemboursement) {
         Patient p = rechercherParId(id);
         if (p == null) {
-            logger.error("ERREUR : Patient ID=" + id + " introuvable.");
+            LOGGER.error("ERREUR : Patient ID={}",  id , " introuvable.");
             return;
         }
         p.setNom(nouveauNom);
@@ -92,7 +91,7 @@ public class GestionPatients {
         p.setEmail(nouveauEmail);
         p.setAdresse(nouvelleAdresse);
         p.setTauxRemboursement(nouveauTauxRemboursement);
-        logger.info("Patient mis à jour : " + p.getNomComplet());
+        LOGGER.info("Patient mis à jour : {}" ,p.getNomComplet());
     }
 
     /**
@@ -101,11 +100,11 @@ public class GestionPatients {
     public void supprimerPatient(int id) {
         Patient p = rechercherParId(id);
         if (p == null) {
-            logger.error("ERREUR : Patient ID=" + id + " introuvable.");
+            LOGGER.error("ERREUR : Patient ID={}" , id , " introuvable.");
             return;
         }
         patients.remove(p);
-        logger.info("Patient supprimé : " + p.getNomComplet());
+        LOGGER.info("Patient supprimé : {}" , p.getNomComplet());
     }
 
     /**

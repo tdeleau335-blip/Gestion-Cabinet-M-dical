@@ -1,0 +1,222 @@
+/* =======================================================
+   Thème "Premium Dark" - Ultra Clean & Attrayant
+   ======================================================= */
+
+.root {
+    /* Palette Haute Lisibilité */
+    -app-bg: #0b0f19;           /* Fond de l'application (Bleu nuit très profond) */
+    -app-surface: #151e2e;      /* Fond des panneaux (Légèrement plus clair) */
+    -app-border: #2a364a;       /* Lignes de séparation douces */
+    -app-accent: #3b82f6;       /* Bleu clair et éclatant pour attirer l'œil */
+    -app-accent-hover: #60a5fa; /* Bleu plus clair au survol */
+    -app-text: #f3f4f6;         /* Blanc cassé pour ne pas éblouir */
+    -app-text-muted: #9ca3af;   /* Gris clair pour le texte secondaire */
+    -app-danger: #ef4444;       /* Rouge élégant pour les suppressions */
+
+    -fx-font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    -fx-background-color: -app-bg;
+}
+
+/* =========================================
+   1. SYSTÈME D'ONGLETS (TABPANE)
+   ========================================= */
+.tab-pane .tab-header-area .tab-header-background {
+    -fx-background-color: -app-bg;
+    -fx-border-color: -app-border;
+    -fx-border-width: 0 0 1 0; /* Fine ligne de séparation en bas */
+}
+
+.tab-pane .tab {
+    -fx-background-color: transparent;
+    -fx-background-radius: 0;
+    -fx-padding: 10 25 10 25;
+    -fx-cursor: hand;
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
+}
+
+.tab-pane .tab .tab-label {
+    -fx-text-fill: -app-text-muted;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+}
+
+.tab-pane .tab:hover .tab-label {
+    -fx-text-fill: -app-text; /* S'éclaire au survol de la souris */
+}
+
+.tab-pane .tab:selected {
+    -fx-border-color: -app-accent;
+    -fx-border-width: 0 0 3 0; /* Barre bleue sous l'onglet actif */
+}
+
+.tab-pane .tab:selected .tab-label {
+    -fx-text-fill: -app-accent; /* Le texte de l'onglet actif devient bleu */
+}
+
+/* =========================================
+   2. SÉPARATEUR (SPLITPANE)
+   ========================================= */
+.split-pane {
+    -fx-background-color: transparent;
+    -fx-padding: 15; /* Ajoute de l'espace autour pour aérer l'interface */
+}
+
+.split-pane .split-pane-divider {
+    -fx-background-color: -app-border;
+    -fx-padding: 0 0.5 0 0.5; /* Ligne de séparation très discrète */
+}
+
+/* =========================================
+   3. LISTES À GAUCHE (LISTVIEW)
+   ========================================= */
+.list-view {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-padding: 0 10 0 0;
+}
+
+.list-cell {
+    -fx-background-color: transparent;
+    -fx-text-fill: -app-text;
+    -fx-font-size: 14px;
+    -fx-padding: 12;
+    -fx-background-radius: 8; /* Style "Carte" arrondie */
+    -fx-border-radius: 8;
+    -fx-border-color: transparent;
+    -fx-border-width: 1;
+}
+
+/* Survol d'un élément de la liste */
+.list-cell:filled:hover {
+    -fx-background-color: -app-surface;
+    -fx-border-color: -app-border;
+}
+
+/* Élément sélectionné */
+.list-cell:filled:selected, .list-cell:filled:focused:selected {
+    -fx-background-color: #1e3a8a; /* Fond bleu nuit */
+    -fx-border-color: -app-accent; /* Contour bleu éclatant */
+    -fx-text-fill: #ffffff;
+    -fx-font-weight: bold;
+}
+
+/* =========================================
+   4. ZONE DE DÉTAILS (TEXTAREA)
+   ========================================= */
+.text-area {
+    -fx-background-color: transparent;
+    -fx-font-size: 15px;
+    -fx-padding: 0 0 0 10;
+}
+
+.text-area .content {
+    -fx-background-color: -app-surface;
+    -fx-border-color: -app-border;
+    -fx-border-width: 1;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+    -fx-text-fill: -app-text;
+    -fx-padding: 15; /* Laisse le texte respirer */
+}
+
+/* =========================================
+   5. BOUTONS (BUTTON)
+   ========================================= */
+.button {
+    -fx-background-color: -app-surface;
+    -fx-text-fill: -app-text;
+    -fx-border-color: -app-border;
+    -fx-border-width: 1;
+    -fx-border-radius: 6;
+    -fx-background-radius: 6;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-padding: 10 20 10 20;
+    -fx-cursor: hand;
+}
+
+.button:hover {
+    -fx-background-color: #1f2937;
+    -fx-border-color: #4b5563;
+}
+
+/* --- Boutons d'Action Principaux (Ajouter) --- */
+#buttonAddMedecin, #buttonAddPatient, #buttonAddMedicament, #buttonAddRendezVous, #buttonAddOrdonnance {
+    -fx-background-color: -app-accent;
+    -fx-border-color: -app-accent;
+    -fx-text-fill: #ffffff;
+}
+
+#buttonAddMedecin:hover, #buttonAddPatient:hover, #buttonAddMedicament:hover, #buttonAddRendezVous:hover, #buttonAddOrdonnance:hover {
+    -fx-background-color: -app-accent-hover;
+    -fx-border-color: -app-accent-hover;
+}
+
+/* --- Boutons de Suppression --- */
+#buttonDeleteMedecin, #buttonDeletePatient, #buttonDeleteMedicament, #buttonAnnulerRendezVous, #buttonDeleteOrdonnance {
+    -fx-background-color: transparent;
+    -fx-border-color: -app-border;
+    -fx-text-fill: -app-danger; /* Texte rouge */
+}
+
+#buttonDeleteMedecin:hover, #buttonDeletePatient:hover, #buttonDeleteMedicament:hover, #buttonAnnulerRendezVous:hover, #buttonDeleteOrdonnance:hover {
+    -fx-background-color: #450a0a; /* Fond rouge très sombre au survol */
+    -fx-border-color: -app-danger;
+}
+
+/* =========================================
+   6. SÉLECTEUR DE DATE (DATEPICKER)
+   ========================================= */
+.date-picker {
+    -fx-background-color: transparent;
+}
+
+.date-picker .text-field {
+    -fx-background-color: -app-surface;
+    -fx-text-fill: -app-text;
+    -fx-border-color: -app-border;
+    -fx-border-width: 1;
+    -fx-border-radius: 6 0 0 6;
+    -fx-background-radius: 6 0 0 6;
+    -fx-padding: 8;
+}
+
+.date-picker .arrow-button {
+    -fx-background-color: -app-surface;
+    -fx-border-color: -app-border;
+    -fx-border-width: 1 1 1 0;
+    -fx-border-radius: 0 6 6 0;
+    -fx-background-radius: 0 6 6 0;
+    -fx-cursor: hand;
+}
+
+.date-picker .arrow-button:hover {
+    -fx-background-color: -app-accent;
+}
+
+.date-picker .arrow-button .arrow {
+    -fx-background-color: -app-text-muted;
+}
+
+.date-picker .arrow-button:hover .arrow {
+    -fx-background-color: #ffffff;
+}
+
+/* =========================================
+   7. BARRES DE DÉFILEMENT (SCROLLBAR)
+   ========================================= */
+.scroll-bar:vertical, .scroll-bar:horizontal {
+    -fx-background-color: transparent;
+}
+.scroll-bar .track {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+}
+.scroll-bar .thumb {
+    -fx-background-color: -app-border;
+    -fx-background-radius: 10;
+}
+.scroll-bar .thumb:hover {
+    -fx-background-color: -app-text-muted;
+}

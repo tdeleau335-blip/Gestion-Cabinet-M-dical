@@ -27,14 +27,14 @@ import org.slf4j.LoggerFactory;
  * Exécutez cette classe pour tester toutes les fonctionnalités.
  */
 public class Main {
-	private static final Logger logger =
-	        LoggerFactory.getLogger(Main.class);
+    private static final Logger LOGGER = LoggerFactory.getLogger(Main.class.getPackageName());
+
 
     public static void main(String[] args) {
-    	
-        logger.info("╔═══════════════════════════════════════════╗");
-        logger.info("║   SYSTÈME DE GESTION DE CABINET MÉDICAL   ║");
-        logger.info("╚═══════════════════════════════════════════╝\n");
+
+        LOGGER.info("╔═══════════════════════════════════════════╗");
+        LOGGER.info("║   SYSTÈME DE GESTION DE CABINET MÉDICAL   ║");
+        LOGGER.info("╚═══════════════════════════════════════════╝\n");
 
         // ============================================================
         // 1. Initialisation des services
@@ -51,7 +51,7 @@ public class Main {
         // ============================================================
         // 2. Création de médecins
         // ============================================================
-        logger.info("=== AJOUT DES MÉDECINS ===");
+        LOGGER.info("=== AJOUT DES MÉDECINS ===");
         Medecin dr1 = new Medecin("Dupont", "Jean", "0312345678", "j.dupont@cabinet.fr",
                                    "ORD-001", Specialite.GENERALISTE, 30.0);
         Medecin dr2 = new Medecin("Martin", "Sophie", "0398765432", "s.martin@cabinet.fr",
@@ -65,7 +65,7 @@ public class Main {
         // ============================================================
         // 3. Création de patients
         // ============================================================
-        System.out.println("\n=== AJOUT DES PATIENTS ===");
+        LOGGER.info("\n=== AJOUT DES PATIENTS ===");
         Patient p1 = new Patient("Leblanc", "Paul", "0612345678", "p.leblanc@mail.fr",
                                   "12 rue des Lilas, Arras",
                                   LocalDate.of(1985, 3, 22), "185036562012345", .50);
@@ -82,7 +82,7 @@ public class Main {
         // ============================================================
         // 4. Création de médicaments
         // ============================================================
-        logger.info("\n=== AJOUT DES MÉDICAMENTS ===");
+        LOGGER.info("\n=== AJOUT DES MÉDICAMENTS ===");
         Medicament med1 = new Medicament("Doliprane 1000mg",
                                           "Antalgique et antipyrétique", 5.5);
         Medicament med2 = new Medicament("Amoxicilline 500mg",
@@ -99,7 +99,7 @@ public class Main {
         // ============================================================
         // 5. Prise de rendez-vous
         // ============================================================
-        logger.info("\n=== PRISE DE RENDEZ-VOUS ===");
+        LOGGER.info("\n=== PRISE DE RENDEZ-VOUS ===");
         LocalDateTime rdv1Date = LocalDateTime.of(2025, 9, 10, 9, 0);
         LocalDateTime rdv2Date = LocalDateTime.of(2025, 9, 10, 10, 30);
         LocalDateTime rdv3Date = LocalDateTime.of(2025, 9, 11, 14, 0);
@@ -117,7 +117,7 @@ public class Main {
         // ============================================================
         // 6. Création d'ordonnances
         // ============================================================
-        logger.info("\n=== CRÉATION D'ORDONNANCES ===");
+        LOGGER.info("\n=== CRÉATION D'ORDONNANCES ===");
 
         Ordonnance ordo1 = gestionOrdonnances.creerOrdonnance(
                 dr1, p1, LocalDate.now().plusMonths(3), "Renouveler si nécessaire");
@@ -131,44 +131,44 @@ public class Main {
         gestionOrdonnances.ajouterPrescription(
                 ordo2.getId(), med4, 1,"1 comprimé le matin", 30, "Surveillance tension artérielle");
 
-        logger.info("\n--- Détail des ordonnances ---");
-        logger.info(ordo1.toString());
-        logger.info(ordo2.toString());
+        LOGGER.info("\n--- Détail des ordonnances ---");
+        LOGGER.info(ordo1.toString());
+        LOGGER.info(ordo2.toString());
 
         // ============================================================
         // 7. Module de recherche
         // ============================================================
-        logger.info("\n=== MODULE DE RECHERCHE ===");
+        LOGGER.info("\n=== MODULE DE RECHERCHE ===");
 
-        logger.info("\n>> Recherche patient par nom 'leblanc':");
+        LOGGER.info("\n>> Recherche patient par nom 'leblanc':");
         recherche.rechercherPatientParNom("leblanc");
 
-        logger.info("\n>> Recherche médecin par spécialité CARDIOLOGUE:");
+        LOGGER.info("\n>> Recherche médecin par spécialité CARDIOLOGUE:");
         recherche.rechercherMedecinParSpecialite(Specialite.CARDIOLOGUE);
 
-        logger.info("\n>> Recherche médecin par nom 'martin':");
+        LOGGER.info("\n>> Recherche médecin par nom 'martin':");
         recherche.rechercherMedecinParNom("martin");
 
-        logger.info("\n>> Recherche patient par n° sécu:");
+        LOGGER.info("\n>> Recherche patient par n° sécu:");
         recherche.rechercherPatientParSecu("185036562012345");
 
         // ============================================================
         // 8. Module de statistiques
         // ============================================================
-        logger.info("\n=== MODULE DE STATISTIQUES ===");
+        LOGGER.info("\n=== MODULE DE STATISTIQUES ===");
         stats.afficherTableauDeBord();
 
         Medecin actif = stats.getMedecinLePlusActif();
         if (actif != null) {
-        	logger.info("Médecin le plus actif : Dr " + actif.getNomComplet());
+            LOGGER.info("Médecin le plus actif : Dr " + actif.getNomComplet());
         } else {
-        	logger.info("Aucun médecin actif trouvé.");
+            LOGGER.info("Aucun médecin actif trouvé.");
         }
 
         // ============================================================
         // 9. Mise à jour et suppression (CRUD)
         // ============================================================
-        logger.info("\n=== MISE À JOUR ET SUPPRESSION ===");
+        LOGGER.info("\n=== MISE À JOUR ET SUPPRESSION ===");
 
         // Mise à jour d'un médecin
         gestionMedecins.mettreAJourMedecin(dr1.getId(),
@@ -184,42 +184,42 @@ public class Main {
         gestionPatients.supprimerPatient(p3.getId());
 
         // Affichage final
-        logger.info("\n=== ÉTAT FINAL ===");
+        LOGGER.info("\n=== ÉTAT FINAL ===");
         List<Patient> patients = gestionPatients.listerTousLesPatients();
         if (patients.isEmpty()) {
-        	logger.info("Aucun patient enregistré.");
+            LOGGER.info("Aucun patient enregistré.");
             return;
         }
-        logger.info("=== LISTE DES PATIENTS (" + patients.size() + ") ===");
+        LOGGER.info("=== LISTE DES PATIENTS (" + patients.size() + ") ===");
         for (Patient p : patients) {
-        	logger.info(p.toString());
+            LOGGER.info(p.toString());
         }
         List<Medecin> medecins = gestionMedecins.listerTousLesMedecins();
         if (medecins.isEmpty()) {
-        	logger.info("Aucun médecin enregistré.");
+            LOGGER.info("Aucun médecin enregistré.");
             return;
         }
-        logger.info("=== LISTE DES MÉDECINS (" + medecins.size() + ") ===");
+        LOGGER.info("=== LISTE DES MÉDECINS (" + medecins.size() + ") ===");
         for (Medecin m : medecins) {
             System.out.println(m);
         }
         List<Medicament> medicaments = gestionMedicaments.listerTousLesMedicaments();
         if (medicaments.isEmpty()) {
-        	logger.info("Aucun médicament enregistré.");
+            LOGGER.info("Aucun médicament enregistré.");
             return;
         }
-        logger.info("=== LISTE DES MÉDICAMENTS (" + medicaments.size() + ") ===");
+        LOGGER.info("=== LISTE DES MÉDICAMENTS (" + medicaments.size() + ") ===");
         for (Medicament m : medicaments) {
-        	logger.info(m.toString());
+            LOGGER.info(m.toString());
         }
         List<RendezVous> rendezVous = gestionRdv.listerTousLesRendezVous();
         if (rendezVous.isEmpty()) {
-        	logger.info("Aucun rendez-vous enregistré.");
+            LOGGER.info("Aucun rendez-vous enregistré.");
             return;
         }
-        logger.info("=== LISTE DES RENDEZ-VOUS (" + rendezVous.size() + ") ===");
+        LOGGER.info("=== LISTE DES RENDEZ-VOUS (" + rendezVous.size() + ") ===");
         for (RendezVous rdv : rendezVous) {
-        	logger.info(rdv.toString());
+            LOGGER.info(rdv.toString());
         }
     }
 }
