@@ -96,15 +96,17 @@ public class GestionPatients {
 
     /**
      * Supprime un patient par son ID.
+     * @return 
      */
-    public void supprimerPatient(int id) {
+    public boolean supprimerPatient(int id) {
         Patient p = rechercherParId(id);
         if (p == null) {
             LOGGER.error("ERREUR : Patient ID={}" , id , " introuvable.");
-            return;
+            return false;
         }
         patients.remove(p);
         LOGGER.info("Patient supprimé : {}" , p.getNomComplet());
+        return true;
     }
 
     /**

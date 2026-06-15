@@ -157,7 +157,7 @@ public class Main {
         // 8. Module de statistiques
         // ============================================================
         LOGGER.info("\n=== MODULE DE STATISTIQUES ===");
-        stats.afficherTableauDeBord();
+        stats.getStatistiques();
 
         Medecin actif = stats.getMedecinLePlusActif();
         if (actif != null) {
