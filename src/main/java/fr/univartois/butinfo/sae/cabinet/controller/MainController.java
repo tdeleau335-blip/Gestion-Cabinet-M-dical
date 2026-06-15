@@ -1,10 +1,22 @@
 package fr.univartois.butinfo.sae.cabinet.controller;
+
+import fr.univartois.butinfo.sae.cabinet.enumeration.Specialite;
+import fr.univartois.butinfo.sae.cabinet.modele.Medecin;
+import fr.univartois.butinfo.sae.cabinet.service.GestionMedecins;
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
-import javafx.scene.control.Button;
-import javafx.scene.control.DatePicker;
-import javafx.scene.control.ListView;
-import javafx.scene.control.TextArea;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
+import javafx.scene.control.*;
+import javafx.scene.layout.GridPane;
+import javafx.stage.Modality;
+import javafx.stage.Stage;
+
+import java.io.IOException;
+import java.util.Optional;
 public class MainController {
     @FXML
     private Button buttonAddMedecin;
@@ -69,8 +81,63 @@ public class MainController {
     @FXML
     private ListView<?> listeRendezVous;
 
+    // Service et modèle pour la vue
+    private GestionMedecins gestionMedecins = new GestionMedecins();
+    private ObservableList<Medecin> medecinsObservable = FXCollections.observableArrayList();
+
     @FXML
-    void ajouterMedecin(ActionEvent event) {
+    public void initialize() {
+        // Associer la liste observable au ListView et afficher le nom complet
+        @SuppressWarnings("unchecked")
+        ListView<Medecin> lv = (ListView<Medecin>) listeMedecins;
+        lv.setItems(medecinsObservable);
+        lv.setCellFactory(list -> new ListCell<>() {
+            @Override
+            protected void updateItem(Medecin item, boolean empty) {
+                super.updateItem(item, empty);
+                setText(empty || item == null ? null : item.getNomComplet());
+            }
+        });
+
+        // Remplir la liste observable depuis le service (persistance chargée au démarrage)
+        medecinsObservable.addAll(gestionMedecins.listerTousLesMedecins());
+
+        // Lorsqu'on sélectionne un médecin, afficher ses détails
+        lv.getSelectionModel().selectedItemProperty().addListener((obs, oldV, newV) -> {
+            if (newV == null) {
+                detailMedecin.clear();
+            } else {
+                detailMedecin.setText(newV.toString());
+            }
+        });
+    }
+
+    @FXML
+    void ajouterMedecin(ActionEvent event) throws IOException {
+        // Ouvrir la fenêtre FXML dédiée au formulaire de médecin
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("/fr.univartois.butinfo.sae.cabinet.view/view-medecin-form.fxml"));
+
+            Parent root = loader.load();
+            Stage stage = new Stage();
+            stage.initModality(Modality.APPLICATION_MODAL);
+            stage.setTitle("Ajouter un médecin");
+            Scene scene = new Scene(root);
+            
+
+            var cssResource = getClass().getResource("/fr.univartois.butinfo.sae.cabinet.css/style.css");
+            if (cssResource != null) {
+                scene.getStylesheets().add(cssResource.toExternalForm());
+            }
+            
+            stage.setScene(scene);
+            stage.showAndWait();
+            // Récupérer le résultat depuis le contrôleur
+            fr.univartois.butinfo.sae.cabinet.controller.MedecinFormController ctrl = loader.getController();
+            Medecin m = ctrl.getResult();
+            if (m != null) {
+                gestionMedecins.ajouterMedecin(m);
+                medecinsObservable.add(m);
+            }
 
     }
 
@@ -101,6 +168,13 @@ public class MainController {
 
     @FXML
     void supprimerMedecin(ActionEvent event) {
+
+        ListView<Medecin> lv = (ListView<Medecin>) listeMedecins;
+        Medecin sel = lv.getSelectionModel().getSelectedItem();
+        if (gestionMedecins.supprimerMedecin(sel.getId())) {
+                medecinsObservable.remove(sel);
+                detailMedecin.clear();
+            }
 
     }
 

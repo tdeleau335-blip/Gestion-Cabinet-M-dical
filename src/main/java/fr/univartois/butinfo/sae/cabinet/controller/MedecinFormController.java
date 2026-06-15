@@ -39,19 +39,8 @@ public class MedecinFormController {
         String nom = nomField.getText().trim();
         String prenom = prenomField.getText().trim();
         String numeroOrdre = ordreField.getText().trim();
-        if (nom.isEmpty() || prenom.isEmpty() || numeroOrdre.isEmpty()) {
-            Alert a = new Alert(Alert.AlertType.ERROR, "Les champs Nom, Prénom et N° Ordre sont requis.", ButtonType.OK);
-            a.showAndWait();
-            return;
-        }
         double tarif = 30.0;
-        try {
-            if (!tarifField.getText().trim().isEmpty()) tarif = Double.parseDouble(tarifField.getText().trim());
-        } catch (NumberFormatException e) {
-            Alert a = new Alert(Alert.AlertType.ERROR, "Le tarif doit être un nombre.", ButtonType.OK);
-            a.showAndWait();
-            return;
-        }
+        if (!tarifField.getText().trim().isEmpty()) tarif = Double.parseDouble(tarifField.getText().trim());
         Specialite spec = specialiteChoice.getValue();
         result = new Medecin(nom, prenom, telField.getText().trim(), emailField.getText().trim(), numeroOrdre, spec, tarif);
         // Fermer la fenêtre

@@ -3,6 +3,9 @@ import fr.univartois.butinfo.sae.cabinet.enumeration.Specialite;
 import fr.univartois.butinfo.sae.cabinet.modele.Medecin;
 import java.util.ArrayList;
 import java.util.List;
+import java.io.*;
+import java.nio.file.Files;
+import java.nio.file.Path;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -19,6 +22,8 @@ public class GestionMedecins {
      */
     public GestionMedecins() {
         this.medecins = new ArrayList<>();
+        // Charger les médecins depuis le stockage persistant si présent
+        loadFromFile();
     }
 
     // -------------------------
@@ -35,6 +40,7 @@ public class GestionMedecins {
         }
         medecins.add(medecin);
         LOGGER.info("Médecin ajouté : Dr {}", medecin.getNomComplet());
+        saveToFile();
     }
 
     /**
@@ -103,6 +109,7 @@ public class GestionMedecins {
         m.setEmail(nouveauEmail);
         m.setSpecialite(nouvelleSpecialite);
         LOGGER.info("Médecin mis à jour : Dr {} ", m.getNomComplet());
+        saveToFile();
     }
 
     /**
@@ -116,7 +123,50 @@ public class GestionMedecins {
         }
         medecins.remove(m);
         LOGGER.info("Médecin supprimé : Dr {}",m.getNomComplet());
+        saveToFile();
         return true;
+    }
+
+    // -------------------------
+    // Persistance simple (serialization Java)
+    // -------------------------
+    private final Path storage = Path.of("data", "medecins.dat");
+
+    private void saveToFile() {
+        try {
+            if (!Files.exists(storage.getParent())) {
+                Files.createDirectories(storage.getParent());
+            }
+            try (ObjectOutputStream oos = new ObjectOutputStream(new BufferedOutputStream(Files.newOutputStream(storage)))) {
+                oos.writeObject(medecins);
+            }
+        } catch (IOException e) {
+            LOGGER.error("Erreur sauvegarde médecins : {}", e.getMessage());
+        }
+    }
+
+    @SuppressWarnings("unchecked")
+    private void loadFromFile() {
+        try {
+            if (!Files.exists(storage)) return;
+            try (ObjectInputStream ois = new ObjectInputStream(new BufferedInputStream(Files.newInputStream(storage)))) {
+                Object obj = ois.readObject();
+                if (obj instanceof List) {
+                    List<Medecin> loaded = (List<Medecin>) obj;
+                    medecins.clear();
+                    medecins.addAll(loaded);
+                    // Mettre à jour le compteur d'ID pour éviter les collisions
+                    int maxId = 0;
+                    for (Medecin m : medecins) {
+                        if (m.getId() > maxId) maxId = m.getId();
+                    }
+                    // Le compteur doit être au moins maxId+1
+                    fr.univartois.butinfo.sae.cabinet.modele.Personne.setCompteurId(maxId + 1);
+                }
+            }
+        } catch (IOException | ClassNotFoundException e) {
+            LOGGER.error("Erreur chargement médecins : {}", e.getMessage());
+        }
     }
 
     /**

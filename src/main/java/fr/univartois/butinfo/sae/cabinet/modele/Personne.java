@@ -4,7 +4,9 @@ package fr.univartois.butinfo.sae.cabinet.modele;
  * Classe abstraite représentant une personne (base commune pour Patient et Medecin).
  * Applique le principe d'encapsulation et sert de superclasse pour l'héritage.
  */
-public abstract class Personne {
+import java.io.Serializable;
+
+public abstract class Personne implements Serializable {
 
     // Identifiant unique de la personne
     private final int id;
@@ -15,6 +17,7 @@ public abstract class Personne {
 
     // Compteur statique pour générer des IDs uniques automatiquement
     private static int compteurId = 1;
+    private static final long serialVersionUID = 1L;
 
     /**
      * Constructeur complet de Personne.
@@ -25,6 +28,17 @@ public abstract class Personne {
         this.prenom = prenom;
         this.telephone = telephone;
         this.email = email;
+    }
+
+    /**
+     * Méthodes utilitaires pour gérer le compteur d'IDs lors de la désérialisation.
+     */
+    public static int getCompteurId() {
+        return compteurId;
+    }
+
+    public static void setCompteurId(int next) {
+        if (next > compteurId) compteurId = next;
     }
 
     // -------------------------

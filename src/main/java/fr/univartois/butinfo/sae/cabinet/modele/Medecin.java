@@ -5,7 +5,10 @@ import fr.univartois.butinfo.sae.cabinet.enumeration.Specialite;
 /**
  * Classe représentant un médecin du cabinet. Hérite de la classe abstraite Personne.
  */
-public class Medecin extends Personne {
+import java.io.Serializable;
+
+public class Medecin extends Personne implements Serializable {
+    private static final long serialVersionUID = 1L;
 
   // Numéro d'identification au Conseil de l'Ordre des Médecins
   private final String numeroOrdre;

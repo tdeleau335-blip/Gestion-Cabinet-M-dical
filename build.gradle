@@ -21,7 +21,8 @@ repositories {
 // Le nom de la classe contenant la méthode "main".
 // Notez que le paquetage complet doit être spécifié.
 application {
-    mainClass = 'fr.univartois.butinfo.sae.cabinet.Main'
+    // Pour lancer l'interface graphique, utilisez UiApp. La classe Main existe pour la démonstration console.
+    mainClass = 'fr.univartois.butinfo.sae.cabinet.UiApp'
 }
 
 // La version de JavaFX utilisée dans le projet, et les composants requis.
