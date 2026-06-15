@@ -138,7 +138,12 @@ public class Ordonnance {
    */
   public double getPrixTotal() {
     // TODO : calculer le prix total de l'ordonnance'
-    return 0.0;
+    double total = 0.0;
+    for(int i=0;i<prescriptions.size();i++) {
+      total+=this.prescriptions.get(i).getMedicament().getPrix();
+    }
+    total=total*this.patient.getTauxRemboursement();
+    return total;
   }
 
   @Override
