@@ -4,12 +4,16 @@ import fr.univartois.butinfo.sae.cabinet.modele.Patient;
 import java.util.ArrayList;
 import java.util.List;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
 /**
  * Service de gestion des patients.
  * Fournit les opérations CRUD (Créer, Lire, Mettre à jour, Supprimer).
  */
 public class GestionPatients {
-
+	private static final Logger logger =
+	        LoggerFactory.getLogger(GestionPatients.class);
     // Liste interne des patients enregistrés
     private final List<Patient> patients;
 
@@ -29,11 +33,11 @@ public class GestionPatients {
      */
     public void ajouterPatient(Patient patient) {
         if (rechercherParNumeroSecu(patient.getNumeroSecu()) != null) {
-            System.out.println("ERREUR : Un patient avec ce numéro de sécu existe déjà.");
+            logger.error("ERREUR : Un patient avec ce numéro de sécu existe déjà.");
             return;
         }
         patients.add(patient);
-        System.out.println("Patient ajouté : " + patient.getNomComplet());
+        logger.info("Patient ajouté : " + patient.getNomComplet());
     }
 
     /**
@@ -79,7 +83,7 @@ public class GestionPatients {
                                        String nouvelleAdresse, double nouveauTauxRemboursement) {
         Patient p = rechercherParId(id);
         if (p == null) {
-            System.out.println("ERREUR : Patient ID=" + id + " introuvable.");
+            logger.error("ERREUR : Patient ID=" + id + " introuvable.");
             return;
         }
         p.setNom(nouveauNom);
@@ -88,7 +92,7 @@ public class GestionPatients {
         p.setEmail(nouveauEmail);
         p.setAdresse(nouvelleAdresse);
         p.setTauxRemboursement(nouveauTauxRemboursement);
-        System.out.println("Patient mis à jour : " + p.getNomComplet());
+        logger.info("Patient mis à jour : " + p.getNomComplet());
     }
 
     /**
@@ -97,11 +101,11 @@ public class GestionPatients {
     public void supprimerPatient(int id) {
         Patient p = rechercherParId(id);
         if (p == null) {
-            System.out.println("ERREUR : Patient ID=" + id + " introuvable.");
+            logger.error("ERREUR : Patient ID=" + id + " introuvable.");
             return;
         }
         patients.remove(p);
-        System.out.println("Patient supprimé : " + p.getNomComplet());
+        logger.info("Patient supprimé : " + p.getNomComplet());
     }
 
     /**
