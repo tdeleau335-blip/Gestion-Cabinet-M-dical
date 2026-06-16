@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ChoiceBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.RowConstraints?>
+
+<GridPane hgap="10" style="-fx-background-color: #0b0f19; -fx-padding: 20;" stylesheets="@../fr.univartois.butinfo.sae.cabinet.css/style.css" vgap="10" xmlns="http://javafx.com/javafx/22" xmlns:fx="http://javafx.com/fxml/1" fx:controller="fr.univartois.butinfo.sae.cabinet.controller.RdvFormController">
+    <padding>
+        <Insets bottom="10" left="10" right="10" top="10" />
+    </padding>
+    <Label text="Patient:" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+    <Label text="Medcin:" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+    <Label text="Date:" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+    <Label text="Heurs:" GridPane.rowIndex="4" />
+    <TextField fx:id="hoursField" GridPane.columnIndex="1" GridPane.rowIndex="4" />
+    <Label text="Motif :" GridPane.rowIndex="8" />
+    <TextField fx:id="motifField" GridPane.columnIndex="1" GridPane.rowIndex="8" />
+
+    <Button fx:id="okButton" onAction="#onOk" text="OK" GridPane.rowIndex="9" />
+    <Button fx:id="cancelButton" onAction="#onCancel" text="Annuler" GridPane.columnIndex="1" GridPane.rowIndex="9" />
+   <ChoiceBox fx:id="patientChoice" prefWidth="150.0" GridPane.columnIndex="1" />
+   <ChoiceBox fx:id="medcinChoice" prefWidth="150.0" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+   <DatePicker fx:id="dateChoice" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+   <TextField fx:id="dureeField" GridPane.columnIndex="1" GridPane.rowIndex="7" />
+   <Label text="Duree:" GridPane.rowIndex="7" />
+   <columnConstraints>
+      <ColumnConstraints />
+      <ColumnConstraints />
+   </columnConstraints>
+   <rowConstraints>
+      <RowConstraints />
+      <RowConstraints />
+      <RowConstraints />
+      <RowConstraints />
+      <RowConstraints />
+      <RowConstraints />
+      <RowConstraints />
+      <RowConstraints />
+      <RowConstraints />
+      <RowConstraints />
+   </rowConstraints>
+</GridPane>

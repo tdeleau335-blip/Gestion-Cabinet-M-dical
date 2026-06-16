@@ -138,7 +138,7 @@ public class RendezVous {
    */
   public double prixConsultation() {
     // TODO : calculer le prix de la consultation
-	  double prix = this.medecin.getTarifHoraire() * (dureeMinutes / 60) * this.patient.getTauxRemboursement();
+    double prix = this.medecin.getTarifHoraire() * (dureeMinutes / 60.0) * (1 - this.patient.getTauxRemboursement());
     return prix;
   }
 

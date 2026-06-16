@@ -47,6 +47,15 @@ public class GestionRendezVous {
         return rdv;
     }
 
+    public void prendreRendezVous(RendezVous rdv) {
+        if (rdv == null) {
+            LOGGER.error("ERREUR : Rendez-vous null.");
+            return;
+        }
+        rendezVous.add(rdv);
+        LOGGER.info("Rendez-vous ajouté : {}", rdv);
+    }
+
     /**
      * Annule un rendez-vous par son ID.
      */

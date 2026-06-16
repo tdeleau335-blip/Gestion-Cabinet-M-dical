@@ -291,3 +291,69 @@
     -fx-text-fill: #ffffff;
 }
 
+/* =========================================
+   11. POPUP CALENDRIER (DATEPICKER)
+   ========================================= */
+.date-picker-popup {
+    -fx-background-color: #151e2e;
+    -fx-border-color: #2a364a;
+    -fx-border-width: 1;
+}
+
+.date-picker-popup .month-year-pane {
+    -fx-background-color: #0b0f19;
+}
+
+.date-picker-popup .spinner .button {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+}
+
+.date-picker-popup .spinner .button:hover {
+    -fx-background-color: #1e3a8a;
+}
+
+.date-picker-popup .spinner .button .left-arrow,
+.date-picker-popup .spinner .button .right-arrow {
+    -fx-background-color: #f3f4f6;
+}
+
+.date-picker-popup .spinner Label {
+    -fx-text-fill: #f3f4f6;
+    -fx-font-weight: bold;
+}
+
+.date-picker-popup .day-name-cell {
+    -fx-text-fill: #9ca3af;
+    -fx-font-weight: bold;
+}
+
+.date-picker-popup .day-cell {
+    -fx-background-color: transparent;
+    -fx-text-fill: #0b0f19;
+}
+
+.date-picker-popup .day-cell:hover {
+    -fx-background-color: #1e3a8a;
+    -fx-border-color: #3b82f6;
+    -fx-border-radius: 4;
+    -fx-background-radius: 4;
+}
+
+.date-picker-popup .day-cell:today {
+    -fx-border-color: #3b82f6;
+    -fx-border-radius: 4;
+    -fx-background-radius: 4;
+}
+
+.date-picker-popup .day-cell:selected {
+    -fx-background-color: #3b82f6;
+    -fx-text-fill: #ffffff;
+    -fx-font-weight: bold;
+    -fx-border-radius: 4;
+    -fx-background-radius: 4;
+}
+
+.date-picker-popup .week-number-cell {
+    -fx-text-fill: #9ca3af;
+}

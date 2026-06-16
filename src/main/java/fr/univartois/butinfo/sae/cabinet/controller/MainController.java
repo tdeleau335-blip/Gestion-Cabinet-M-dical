@@ -1,12 +1,13 @@
 package fr.univartois.butinfo.sae.cabinet.controller;
 
-import fr.univartois.butinfo.sae.cabinet.enumeration.Specialite;
 import fr.univartois.butinfo.sae.cabinet.modele.Medecin;
 import fr.univartois.butinfo.sae.cabinet.modele.Medicament;
 import fr.univartois.butinfo.sae.cabinet.modele.Patient;
+import fr.univartois.butinfo.sae.cabinet.modele.RendezVous;
 import fr.univartois.butinfo.sae.cabinet.service.GestionMedecins;
 import fr.univartois.butinfo.sae.cabinet.service.GestionMedicaments;
 import fr.univartois.butinfo.sae.cabinet.service.GestionPatients;
+import fr.univartois.butinfo.sae.cabinet.service.GestionRendezVous;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
@@ -15,12 +16,11 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.*;
-import javafx.scene.layout.GridPane;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
 
 import java.io.IOException;
-import java.util.Optional;
+
 public class MainController {
     @FXML
     private Button buttonAddMedecin;
@@ -92,7 +92,8 @@ public class MainController {
     private final ObservableList<Medicament> medicamentsObservable = FXCollections.observableArrayList();
     private final GestionPatients gestionPatients = new GestionPatients();
     private final ObservableList<Patient> patientsObservable = FXCollections.observableArrayList();
-    
+    private final GestionRendezVous gestionRendezVous = new GestionRendezVous();
+    private final ObservableList<RendezVous>  rendezVousObservable = FXCollections.observableArrayList();
 
 
     @FXML
@@ -169,6 +170,27 @@ public class MainController {
                 detailPatient.setText(newV.toString());
             }
         });
+
+        // ====RDV====
+        ListView<RendezVous> lvRdv = (ListView<RendezVous>) listeRendezVous;
+        lvRdv.setItems(rendezVousObservable);
+        lvRdv.setCellFactory(list -> new ListCell<>() {
+            @Override
+            protected void updateItem(RendezVous item, boolean empty) {
+                super.updateItem(item, empty);
+                setText(empty || item == null ? null : item.toString());
+            }
+        });
+
+        rendezVousObservable.addAll(gestionRendezVous.listerTousLesRendezVous());
+
+        lvRdv.getSelectionModel().selectedItemProperty().addListener((obs, oldV, newV) -> {
+            if (newV == null) {
+                detailRendezVous.clear();
+            } else {
+                detailRendezVous.setText(newV.toString());
+            }
+        });
     }
 
     @FXML
@@ -183,10 +205,7 @@ public class MainController {
             Scene scene = new Scene(root);
             
 
-            var cssResource = getClass().getResource("/fr.univartois.butinfo.sae.cabinet.css/style.css");
-            if (cssResource != null) {
-                scene.getStylesheets().add(cssResource.toExternalForm());
-            }
+
             
             stage.setScene(scene);
             stage.showAndWait();
@@ -212,10 +231,7 @@ public class MainController {
         Scene scene = new Scene(root);
 
 
-        var cssResource = getClass().getResource("/fr.univartois.butinfo.sae.cabinet.css/style.css");
-        if (cssResource != null) {
-            scene.getStylesheets().add(cssResource.toExternalForm());
-        }
+
 
         stage.setScene(scene);
         stage.showAndWait();
@@ -246,10 +262,7 @@ public class MainController {
         Scene scene = new Scene(root);
 
 
-        var cssResource = getClass().getResource("/fr.univartois.butinfo.sae.cabinet.css/style.css");
-        if (cssResource != null) {
-            scene.getStylesheets().add(cssResource.toExternalForm());
-        }
+        
 
         stage.setScene(scene);
         stage.showAndWait();
@@ -263,13 +276,49 @@ public class MainController {
     }
 
     @FXML
-    void ajouterRendezVous(ActionEvent event) {
+    void ajouterRendezVous(ActionEvent event) throws IOException {
+        // Ouvrir la fenêtre FXML dédiée au formulaire de RDV
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("/fr.univartois.butinfo.sae.cabinet.view/view-rdv-form.fxml"));
 
+        Parent root = loader.load();
+        
+        // Passer les listes de médecins et patients au contrôleur
+        RdvFormController ctrl = loader.getController();
+        ctrl.setMedecins(gestionMedecins.listerTousLesMedecins());
+        ctrl.setPatients(gestionPatients.listerTousLesPatients());
+        
+        Stage stage = new Stage();
+        stage.initModality(Modality.APPLICATION_MODAL);
+        stage.setTitle("Ajouter un rendez-vous");
+        Scene scene = new Scene(root);
+
+        var cssResource = getClass().getResource("/fr.univartois.butinfo.sae.cabinet.css/style.css");
+        if (cssResource != null) scene.getStylesheets().add(cssResource.toExternalForm());
+
+        stage.setScene(scene);
+        stage.showAndWait();
+        
+        // Récupérer le résultat depuis le contrôleur
+        RendezVous rdv = ctrl.getResult();
+        if (rdv != null) {
+            gestionRendezVous.prendreRendezVous(rdv);
+            rendezVousObservable.add(rdv);
+        }
     }
 
     @FXML
     void annulerRendezVous(ActionEvent event) {
+        ListView<RendezVous> lv = (ListView<RendezVous>) listeRendezVous;
+        RendezVous rdv = lv.getSelectionModel().getSelectedItem();
+        if (rdv != null ){
+            rendezVousObservable.remove(rdv);
+            lv.getSelectionModel().clearSelection();
+            detailRendezVous.clear();
+            if(!rendezVousObservable.isEmpty()){
+                lv.getSelectionModel().selectFirst();
+            }
 
+        }
     }
 
     @FXML

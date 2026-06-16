@@ -11,6 +11,8 @@
 
 <GridPane hgap="10"
           vgap="10"
+          style="-fx-background-color: #0b0f19; -fx-padding: 20;"
+          stylesheets="@../fr.univartois.butinfo.sae.cabinet.css/style.css"
           xmlns="http://javafx.com/javafx/22"
           xmlns:fx="http://javafx.com/fxml/1"
           fx:controller="fr.univartois.butinfo.sae.cabinet.controller.PatientFormControler">
