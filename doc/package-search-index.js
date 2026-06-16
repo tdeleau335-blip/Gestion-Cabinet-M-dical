@@ -1,0 +1,1 @@
+packageSearchIndex = [{"l":"All Packages","u":"allpackages-index.html"},{"l":"fr.univartois.butinfo.sae.cabinet.controller"},{"l":"fr.univartois.butinfo.sae.cabinet.enumeration"},{"l":"fr.univartois.butinfo.sae.cabinet.utils"}];updateSearchResults();

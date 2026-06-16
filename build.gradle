@@ -60,3 +60,8 @@ test {
 application {
     mainClass = 'fr.univartois.butinfo.sae.cabinet.UiApp'
 }
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_21
+    targetCompatibility = JavaVersion.VERSION_21
+}
