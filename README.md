@@ -14,10 +14,9 @@ Compléter notre application de Système de gestion de dossiers médicaux dével
 
 | Membre du groupe | Tâches réalisées                             | Ticket associé |
 |:----------------:|:--------------------------------------------:|:--------------:|
-| Benjamin         | ...                                          | ...            |
+| Benjamin         | Remplacement System.out.println par logger, Tests unitaires – RendezVous, Tests unitaires – classes service, Vue liste des patients + ServicePatient, Documentation java, Création de la view Ordonnances,  | #2, #9, #10, #12, #18, #19 |
 | Louis            | Ecriture du README.md, Recherche et Stastiques, Prix consultation | #3, #4, #6, #16 |
 | Tom              | Config log4j2 – dépendances + fichier XML, getPrixTotal(), Config JUnit5 / AssertJ / Mockito dans build.gradle, Tests unitaires – Ordonnance, Tests unitaires – Patient, Medecin, Medicament, LignePrescription, Vue liste des médecins + ServiceMedecin, Intégration générale IHM + navigation | #1, #5, #7, #8, #11, #13, #15|
-| ...              | ...                                          | ...            |
 
 ## Présentation du code de base
 
