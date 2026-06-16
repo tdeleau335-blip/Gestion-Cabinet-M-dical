@@ -2,10 +2,12 @@ package fr.univartois.butinfo.sae.cabinet.controller;
 
 import fr.univartois.butinfo.sae.cabinet.modele.Medecin;
 import fr.univartois.butinfo.sae.cabinet.modele.Medicament;
+import fr.univartois.butinfo.sae.cabinet.modele.Ordonnance;
 import fr.univartois.butinfo.sae.cabinet.modele.Patient;
 import fr.univartois.butinfo.sae.cabinet.modele.RendezVous;
 import fr.univartois.butinfo.sae.cabinet.service.GestionMedecins;
 import fr.univartois.butinfo.sae.cabinet.service.GestionMedicaments;
+import fr.univartois.butinfo.sae.cabinet.service.GestionOrdonnances;
 import fr.univartois.butinfo.sae.cabinet.service.GestionPatients;
 import fr.univartois.butinfo.sae.cabinet.service.GestionRendezVous;
 import javafx.collections.FXCollections;
@@ -94,7 +96,8 @@ public class MainController {
     private final ObservableList<Patient> patientsObservable = FXCollections.observableArrayList();
     private final GestionRendezVous gestionRendezVous = new GestionRendezVous();
     private final ObservableList<RendezVous>  rendezVousObservable = FXCollections.observableArrayList();
-
+    private final GestionOrdonnances gestionOrdonnances = new GestionOrdonnances();
+    private final ObservableList<Ordonnance> ordonnancesObservable = FXCollections.observableArrayList();
 
     @FXML
     public void initialize() {
@@ -191,6 +194,27 @@ public class MainController {
                 detailRendezVous.setText(newV.toString());
             }
         });
+        
+        // ==== Ordonnance ====
+        ListView<Ordonnance> lvOrd = (ListView<Ordonnance>) listeOrdonnances;
+        lvOrd.setItems(ordonnancesObservable);
+        lvOrd.setCellFactory(list -> new ListCell<>() {
+            @Override
+            protected void updateItem(Ordonnance item, boolean empty) {
+                super.updateItem(item, empty);
+                setText(empty || item == null ? null : item.toString());
+            }
+        });
+
+        ordonnancesObservable.addAll(gestionOrdonnances.listerToutesLesOrdonnances());
+
+        lvOrd.getSelectionModel().selectedItemProperty().addListener((obs, oldV, newV) -> {
+            if (newV == null) {
+                detailOrdonnance.clear();
+            } else {
+            	detailOrdonnance.setText(newV.toString());
+            }
+        });
     }
 
     @FXML
@@ -231,7 +255,10 @@ public class MainController {
         Scene scene = new Scene(root);
 
 
-
+        var cssResource = getClass().getResource("/fr.univartois.butinfo.sae.cabinet.css/style.css");
+        if (cssResource != null) {
+            scene.getStylesheets().add(cssResource.toExternalForm());
+        }
 
         stage.setScene(scene);
         stage.showAndWait();
@@ -245,9 +272,49 @@ public class MainController {
 
     }
 
-    @FXML
-    void ajouterOrdonnance(ActionEvent event) {
 
+    @FXML
+    void ajouterOrdonnance(ActionEvent event) throws IOException {
+
+        FXMLLoader loader = new FXMLLoader(
+                getClass().getResource("/fr.univartois.butinfo.sae.cabinet.view/view-ordonnance-form.fxml")
+        );
+
+        Parent root = loader.load();
+
+        OrdonnanceController ctrl = loader.getController();
+
+        ctrl.setPatients(patientsObservable);
+        ctrl.setMedecins(medecinsObservable);
+        ctrl.setMedicaments(medicamentsObservable);
+
+        Stage stage = new Stage();
+        stage.initModality(Modality.APPLICATION_MODAL);
+        stage.setTitle("Ajouter une ordonnance");
+
+        Scene scene = new Scene(root);
+
+        var cssResource = getClass().getResource("/fr.univartois.butinfo.sae.cabinet.css/style.css");
+        if (cssResource != null) {
+            scene.getStylesheets().add(cssResource.toExternalForm());
+        }
+
+        stage.setScene(scene);
+
+        stage.showAndWait();
+
+        Ordonnance ord = ctrl.getResult();
+
+        if (ord != null) {
+            gestionOrdonnances.creerOrdonnance(
+                    ord.getMedecin(),
+                    ord.getPatient(),
+                    ord.getDateValidite(),
+                    ord.getRemarques()
+            );
+
+            ordonnancesObservable.add(ord);
+        }
     }
 
     @FXML
@@ -356,10 +423,6 @@ public class MainController {
 
     }
 
-    @FXML
-    void supprimerOrdonnance(ActionEvent event) {
-
-    }
 
     @FXML
     void supprimerPatient(ActionEvent event) {

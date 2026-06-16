@@ -24,7 +24,6 @@ public class MedicamentFormController {
     private Button okButton;
 
     @FXML
-
     private TextField prixField;
 
     private Medicament result = null;

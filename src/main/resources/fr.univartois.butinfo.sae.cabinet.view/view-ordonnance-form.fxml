@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<GridPane maxHeight="-Infinity"
+          maxWidth="-Infinity"
+          minHeight="-Infinity"
+          minWidth="-Infinity"
+          prefHeight="500.0"
+          prefWidth="650.0"
+          xmlns:fx="http://javafx.com/fxml/1"
+          xmlns="http://javafx.com/javafx/22"
+          fx:controller="fr.univartois.butinfo.sae.cabinet.controller.OrdonnanceController">
+
+    <columnConstraints>
+        <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="150.0"/>
+        <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="200.0"/>
+    </columnConstraints>
+
+    <rowConstraints>
+        <RowConstraints vgrow="SOMETIMES"/>
+        <RowConstraints vgrow="SOMETIMES"/>
+        <RowConstraints vgrow="SOMETIMES"/>
+        <RowConstraints vgrow="SOMETIMES"/>
+        <RowConstraints vgrow="SOMETIMES"/>
+        <RowConstraints vgrow="SOMETIMES"/>
+        <RowConstraints vgrow="SOMETIMES"/>
+        <RowConstraints vgrow="SOMETIMES"/>
+        <RowConstraints vgrow="SOMETIMES"/>
+    </rowConstraints>
+
+    <children>
+
+        <!-- Patient -->
+        <Label text="Patient :" />
+        <ComboBox fx:id="patientComboBox" GridPane.columnIndex="1"/>
+
+        <!-- Médecin -->
+        <Label text="Médecin :" GridPane.rowIndex="1"/>
+        <ComboBox fx:id="medecinComboBox" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+        <!-- Date validité -->
+        <Label text="Date validité :" GridPane.rowIndex="3"/>
+        <DatePicker fx:id="dateValiditePicker" GridPane.columnIndex="1" GridPane.rowIndex="3"/>
+
+        <!-- Médicament -->
+        <Label text="Médicament :" GridPane.rowIndex="4"/>
+        <ComboBox fx:id="medicamentComboBox" GridPane.columnIndex="1" GridPane.rowIndex="4"/>
+
+        <!-- Quantité -->
+        <Label text="Quantité :" GridPane.rowIndex="5"/>
+        <TextField fx:id="quantiteField" GridPane.columnIndex="1" GridPane.rowIndex="5"/>
+
+        <!-- Posologie -->
+        <Label text="Posologie :" GridPane.rowIndex="6"/>
+        <TextField fx:id="posologieField" GridPane.columnIndex="1" GridPane.rowIndex="6"/>
+
+        <!-- Durée -->
+        <Label text="Durée (jours) :" GridPane.rowIndex="7"/>
+        <TextField fx:id="dureeField" GridPane.columnIndex="1" GridPane.rowIndex="7"/>
+
+        <!-- Instructions -->
+        <Label text="Instructions :" GridPane.rowIndex="8"/>
+        <TextField fx:id="instructionsField" GridPane.columnIndex="1" GridPane.rowIndex="8"/>
+
+        <!-- Remarques -->
+        <Label text="Remarques :" GridPane.rowIndex="9"/>
+        <TextField fx:id="remarquesField" GridPane.columnIndex="1" GridPane.rowIndex="9"/>
+		<Button fx:id="okButton" onAction="#onOk" text="OK" GridPane.columnIndex="0" GridPane.rowIndex="10" />
+    <Button fx:id="cancelButton" onAction="#onCancel" text="Annuler" GridPane.columnIndex="1" GridPane.rowIndex="10" />
+    </children>
+
+</GridPane>
