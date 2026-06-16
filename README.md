@@ -2,21 +2,21 @@
 
 ## Description du projet et des fonctionnalités implémentées
 
-**À COMPLÉTER**
+Compléter notre application de Système de gestion de dossiers médicaux développée selon notre première phase de cette SAÉ.
 
 ## Membres du groupe
 
-**À COMPLÉTER**
+**Boutout Benjamin**<br/>
+**Caron Louis**<br/>
+**Deleau Tom**<br/>
 
 ## Répartition du travail
 
-**TABLEAU À COMPLÉTER**
-
 | Membre du groupe | Tâches réalisées                             | Ticket associé |
-|------------------|----------------------------------------------|----------------|
-| ...              | ...                                          | ...            |
-| ...              | ...                                          | ...            |
-| ...              | ...                                          | ...            |
+|:----------------:|:--------------------------------------------:|:--------------:|
+| Benjamin         | ...                                          | ...            |
+| Louis            | ...                                          | ...            |
+| Tom              | Ecriture du README.md, Recherche et Stastiques, Prix consultation | #3, #4, #6, #16 |
 | ...              | ...                                          | ...            |
 
 ## Présentation du code de base
